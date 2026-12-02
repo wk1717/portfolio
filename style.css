@@ -87,7 +87,7 @@ ul.list li + li { margin-top: 6px; }
 
 /* project list */
 .plist { list-style: none; margin-top: -20px; }
-.plist a {
+.plist a, .plist .row {
   display: grid; grid-template-columns: 110px 1fr auto; gap: 24px; align-items: baseline;
   padding: 22px 4px; border-bottom: 1px solid var(--line);
 }
@@ -107,8 +107,8 @@ ul.list li + li { margin-top: 6px; }
 .retro p b { display: block; font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
 .retro p + p { margin-top: 14px; }
 
-.awards li { list-style: none; display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
-.awards b { color: var(--mango); min-width: 44px; }
+.awards .when { min-height: 0; }
+.awards .prize { font-size: 16px; font-weight: 600; color: var(--ink); white-space: nowrap; }
 
 /* footer */
 footer { background: var(--dark); color: rgba(255,255,255,.6); padding: 56px 0 32px; }
@@ -124,7 +124,7 @@ footer { background: var(--dark); color: rgba(255,255,255,.6); padding: 56px 0 3
   .nav ul li.opt { display: none; }
   .hero-body { padding: 40px 0 64px; }
   main { padding: 48px 0 64px; }
-  .plist a { grid-template-columns: 1fr; gap: 4px; }
+  .plist a, .plist .row { grid-template-columns: 1fr; gap: 4px; }
   .plist .when { order: -1; }
   .plist .when { display: block; min-height: 0; padding-top: 0; }
   .plist .when em { margin: 0 0 0 8px; }
@@ -137,11 +137,7 @@ figure img { display: block; width: 100%; height: auto; border: 1px solid var(--
 figure.narrow img { max-width: 520px; }
 figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
 
-.alink::after { content: " →"; color: var(--muted); }
-.awards li { position: relative; padding-inline: 12px; transition: background .2s; }
-.awards li:has(.alink):hover { background: #fffbf3; }
-.alink::before { content: ""; position: absolute; inset: 0; }
-.plist a { transition: background .2s; padding-inline: 12px; }
+.plist a, .plist .row { transition: background .2s; padding-inline: 12px; }
 .plist a:hover { background: #fffbf3; }
 .result figure { margin-top: 20px; }
 .meta a { text-decoration: underline; text-underline-offset: 3px; }
@@ -160,3 +156,7 @@ figure img, .phones img { cursor: zoom-in; }
 .phones.photos img { border: 1px solid var(--line); border-radius: 12px; }
 .lightbox.long { align-items: flex-start; overflow-y: auto; }
 .lightbox.long img { max-height: none; width: min(420px, 100%); }
+.awards a, .awards .row { padding-block: 14px; }
+@media (min-width: 641px) { .awards a, .awards .row { grid-template-columns: 80px 1fr auto; } }
+.awards b { font-size: 17px; }
+.awards small { font-size: 13px; }
