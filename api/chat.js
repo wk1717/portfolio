@@ -57,6 +57,18 @@ export async function checkLimit(ip, now = Date.now(), fetchFn = fetch) {
   return LIMITS.find((l, i) => out[i * 2].result > l.max) ?? null;
 }
 
+// 질문과 답변을 최근 500개까지 Redis 리스트 chat:log에 쌓는다 (IP는 저장하지 않음).
+// Upstash 콘솔 Data Browser에서 chat:log를 열면 보인다.
+export async function logChat(q, reply, now = Date.now(), fetchFn = fetch) {
+  const entry = JSON.stringify({ t: new Date(now).toISOString(), q, a: reply });
+  const r = await fetchFn(`${process.env.KV_REST_API_URL}/pipeline`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.KV_REST_API_TOKEN}` },
+    body: JSON.stringify([["LPUSH", "chat:log", entry], ["LTRIM", "chat:log", 0, 499]]),
+  });
+  if (!r.ok) throw new Error(`upstash ${r.status}`);
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
 
@@ -92,7 +104,9 @@ export default async function handler(req, res) {
       .map((b) => b.text)
       .join("")
       .trim();
-    return res.status(200).json({ reply: text || "답변을 만들지 못했어요. 다시 질문해 주세요." });
+    const reply = text || "답변을 만들지 못했어요. 다시 질문해 주세요.";
+    await logChat(last.content, reply).catch((err) => console.error("chat log failed:", err.message));
+    return res.status(200).json({ reply });
   } catch (err) {
     if (err instanceof Anthropic.RateLimitError) {
       return res.status(429).json({ error: "요청이 많아요. 잠시 후 다시 시도해 주세요." });
