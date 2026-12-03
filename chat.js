@@ -29,7 +29,15 @@
   const add = (cls, text) => {
     const p = document.createElement("p");
     p.className = `chat-msg ${cls}`;
-    p.textContent = text;
+    // /projects/○○.html 경로만 링크로, 나머지는 텍스트 노드로 (HTML 주입 방지)
+    text.split(/(\/projects\/[\w-]+\.html)/).forEach((part, i) => {
+      if (i % 2) {
+        const a = document.createElement("a");
+        a.href = part;
+        a.textContent = part;
+        p.append(a);
+      } else p.append(part);
+    });
     log.append(p);
     log.scrollTop = log.scrollHeight;
     return p;

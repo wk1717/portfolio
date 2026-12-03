@@ -211,3 +211,4 @@ figure img, .phones img { cursor: zoom-in; }
   .chat { right: 12px; bottom: 12px; left: 12px; }
   .chat-panel { width: 100%; height: min(70vh, 520px); }
 }
+.chat-msg a { color: inherit; text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
