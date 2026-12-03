@@ -160,3 +160,33 @@ figure img, .phones img { cursor: zoom-in; }
 @media (min-width: 641px) { .awards a, .awards .row { grid-template-columns: 80px 1fr auto; } }
 .awards b { font-size: 17px; }
 .awards small { font-size: 13px; }
+
+/* 서비스 카드 */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.card { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+.card:hover { border-color: var(--mango); box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+.card .thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--chip); }
+.card .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.card b { display: block; padding: 14px 16px 4px; font-size: 16px; color: var(--ink); }
+.card:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.card small { display: block; padding: 0 16px 16px; font-size: 13px; color: var(--muted); }
+
+/* 목록: 날짜↔제목, 소속↔설명 줄 맞춤 (줄 높이를 오른쪽 글자 크기 × 1.7에 맞춤) */
+@media (min-width: 641px) {
+  .plist .when { min-height: 0; padding-top: 0; line-height: calc(19px * 1.7); }
+  .plist .when em { margin-top: 0; line-height: calc(14px * 1.7); }
+  .awards .when { line-height: calc(17px * 1.7); }
+  .awards .when em { line-height: calc(13px * 1.7); }
+}
+
+/* 작업 과정 */
+.steps { padding-left: 22px; }
+.steps li + li { margin-top: 14px; }
+.steps li::marker { font-weight: 700; color: var(--ink); }
+.steps b { color: var(--ink); }
+.steps p { color: var(--muted); font-size: 15px; margin-top: 2px; }
+.steps-note { margin: 20px 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.flow-fig { margin-bottom: 24px; }
+.figs.two { grid-template-columns: 1fr 1fr; align-items: start; }
+.figs.two img { width: auto; max-width: 100%; }
+@media (max-width: 640px) { .figs.two { grid-template-columns: 1fr; } }
