@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/chat.js": {
+      "includeFiles": "{index.html,projects/*.html}",
+      "maxDuration": 30
+    }
+  }
+}
