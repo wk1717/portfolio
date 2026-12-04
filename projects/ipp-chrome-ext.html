@@ -26,8 +26,9 @@
   <section><h2>작업 과정</h2><ol class="steps"><li><b>ERP 화면 위에 패널 띄우기</b><p>Manifest V3 크롬 확장이 Shadow DOM으로 패널을 띄워 ERP 화면 스타일과 섞이지 않게 함. 이미 로그인된 세션으로 ERP API를 호출하므로 별도 서버나 로그인이 없음.</p></li><li><b>대상 전표 검색</b><p>업체, 상품, 기간으로 수정할 전표를 한 번에 조회.</p></li><li><b>단가 일괄 적용</b><p>새 단가를 넣고 선택한 전표에 한 번에 저장. 저장 요청은 화면이 실제로 보내는 159개 항목 형식을 그대로 따름.</p></li><li><b>예외 자동 처리</b><p>회계 프로그램(더존)에 넘어간 전표는 연동을 풀고 다시 저장, 마감된 전표는 건너뜀. 일부 수량만 단가가 다르면 한 줄을 최대 3개로 나눠 저장.</p></li></ol></section>
   <section><h2>기술 스택</h2><div class="chips"><span class="chip">Chrome Extension (MV3)</span><span class="chip">JavaScript</span><span class="chip">Shadow DOM</span></div></section>
   <section><h2>화면</h2><div class="figs"><figure><img src="../images/chrome-ext-full.webp" alt="ERP 주문서 관리 화면 위에 띄운 확장 (사용자명 가림)" loading="lazy"><figcaption>ERP 주문서 관리 화면 위에 띄운 확장 (사용자명 가림)</figcaption></figure><figure class="narrow"><img src="../images/chrome-ext-search.webp" alt="업체 검색과 기간 선택" loading="lazy"><figcaption>업체 검색과 기간 선택</figcaption></figure><figure><img src="../images/chrome-ext.webp" alt="단가 일괄수정 화면" loading="lazy"><figcaption>단가 일괄수정 화면</figcaption></figure></div></section>
-  <section><h2>성과</h2><div class="result"><ul class="list"><li>1회 약 1시간 걸리던 작업(전표 30건 × 건당 2분)을 검색 한 번 + 일괄 적용으로 대체</li><li>3일 만에 개발해 현업 적용</li><li>검색 결과 13건 → 화면과 같은 58건 조회, 저장 요청 159개 항목 값 불일치 0건</li></ul></div></section>
-  <section><h2>트러블슈팅</h2><div class="retro"><ul class="list"><li>저장 요청이 계속 거절됨 → 화면이 보내는 요청과 확장이 보내는 요청을 항목별로 비교해 원인 찾음</li><li>서버가 상품명 조건을 에러 없이 무시하고 있었음 → 조회 결과를 화면과 직접 비교해서 발견</li><li>ERP 데이터를 화면에 그리는 부분의 XSS 위험 수정, 테스트 추가</li></ul></div></section>
+  <section><h2>성과</h2><div class="result"><ul class="list"><li>하루 최소 30건, 건당 약 1분씩 손으로 고치던 단가 수정(하루 30분 이상)을 검색 한 번 + 일괄 적용으로 대체</li><li>3일 만에 개발해 현업 적용</li><li>저장 요청 159개 항목을 화면과 비교해 값 불일치 0건</li></ul></div></section>
+  <section><h2>트러블슈팅</h2><div class="retro"><ul class="list"><li>저장 요청이 계속 거절됨 → 화면이 보내는 요청과 확장이 보내는 요청을 항목별로 비교해 원인 찾음</li><li>서버가 상품명 조건을 에러 없이 무시해 검색 결과가 13건만 나옴 → 조회 결과를 화면과 직접 비교해 원인을 찾고 화면과 같은 58건 조회</li><li>ERP 데이터를 화면에 그리는 부분의 XSS 위험 수정, 테스트 추가</li></ul></div></section>
+  <nav class="pager"><a href="ipp-sales.html"><small>← 이전</small>사방넷 풀필먼트 매출 자동 등록</a><a class="next" href="ipp-ad-analysis.html"><small>다음 →</small>경쟁사 광고영상 분석 자동화</a></nav>
 </main>
 
 <footer id="contact">
