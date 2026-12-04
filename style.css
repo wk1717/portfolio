@@ -191,7 +191,7 @@ figure img, .phones img { cursor: zoom-in; }
 @media (max-width: 640px) { .figs.two { grid-template-columns: 1fr; } }
 
 /* AI 채팅 위젯 (lightbox z-index 100보다 아래) */
-.chat { position: fixed; right: 20px; bottom: 20px; z-index: 90; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.chat { position: fixed; right: 20px; bottom: 20px; z-index: 90; pointer-events: none; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 .chat-btn { width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--mango); font-size: 22px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
 .chat-panel { width: 340px; height: 460px; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,.16); overflow: hidden; }
 .chat-panel[hidden] { display: none; }
@@ -221,3 +221,4 @@ figure img, .phones img { cursor: zoom-in; }
 .steps .file-link { margin-top: 4px; }
 .steps .file-link a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .steps .file-link a:hover { color: var(--mango); }
+.chat > * { pointer-events: auto; } /* 모바일에서 가로로 늘어난 빈 영역이 아래 콘텐츠 탭을 막지 않게 */
