@@ -185,7 +185,6 @@ figure img, .phones img { cursor: zoom-in; }
 .steps li::marker { font-weight: 700; color: var(--ink); }
 .steps b { color: var(--ink); }
 .steps p { color: var(--muted); font-size: 15px; margin-top: 2px; }
-.steps-note { margin: 20px 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .flow-fig { margin-bottom: 24px; }
 .figs.two { grid-template-columns: 1fr 1fr; align-items: start; }
 .figs.two img { width: auto; max-width: 100%; }
@@ -212,3 +211,13 @@ figure img, .phones img { cursor: zoom-in; }
   .chat-panel { width: 100%; height: min(70vh, 520px); }
 }
 .chat-msg a { color: inherit; text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+
+/* 인턴 서비스 페이지 이전/다음 */
+.pager { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 24px; }
+.pager a { color: var(--ink); font-weight: 600; }
+.pager a:hover { color: var(--mango); }
+.pager small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.pager .next { text-align: right; margin-left: auto; }
+.steps .file-link { margin-top: 4px; }
+.steps .file-link a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.steps .file-link a:hover { color: var(--mango); }
