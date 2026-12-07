@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PDF 만들기 · 송민교</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .picker label { display: flex; gap: 10px; align-items: center; padding: 8px 0; cursor: pointer; }
+  .picker .home { font-size: 14px; color: var(--muted); }
+  .picker .home:hover { color: var(--mango); }
+  .picker .sub { padding-left: 28px; }
+  .picker small { color: var(--muted); }
+  .picker .no { min-width: 18px; font-weight: 700; color: var(--mango); }
+  .picker button { margin-top: 24px; padding: 12px 22px; border: 0; border-radius: 8px; background: var(--dark); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .picker button:disabled { opacity: .5; cursor: wait; }
+  .layout { display: flex; align-items: flex-start; }
+  .layout .picker { flex: 0 0 440px; margin: 0; }
+  .preview { flex: 1; position: sticky; top: 0; height: 100vh; overflow: auto; padding: 24px; background: #e4e4e7; }
+  #out { zoom: .5; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+  #out > div + div { border-top: 40px solid #e4e4e7; }
+  @media print {
+    .layout { display: block; }
+    .picker { display: none; }
+    .preview { position: static; height: auto; overflow: visible; padding: 0; background: none; }
+    #out { zoom: 1; box-shadow: none; }
+    #out > div + div { border-top: 0; break-before: page; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<main class="wrap picker">
+  <section>
+    <p><a class="home" href="index.html">← 포트폴리오로</a></p>
+    <h2>PDF 만들기</h2>
+    <div id="list"><p>목록을 불러오는 중…</p></div>
+    <button id="go">PDF로 저장</button>
+  </section>
+</main>
+<div class="preview"><div id="out"></div></div>
+</div>
+
+<script>
+const load = async url => new DOMParser().parseFromString(await (await fetch(url)).text(), "text/html");
+
+// 페이지 안의 상대 경로를 절대 경로로 바꿔야 루트(pdf.html)에서 이미지·링크가 깨지지 않는다
+function absolutize(node, base) {
+  node.querySelectorAll("img[loading]").forEach(img => img.removeAttribute("loading"));  // 숨긴 영역의 lazy 이미지는 안 불러와진다
+  node.querySelectorAll("[src],[href]").forEach(el => {
+    for (const a of ["src", "href"]) {
+      const v = el.getAttribute(a);
+      if (v && !v.startsWith("#") && !v.startsWith("mailto:")) el.setAttribute(a, new URL(v, base).href);
+    }
+  });
+  return node;
+}
+
+let items = [];
+let picked = [0];  // 체크한 순서. 표지는 기본으로 맨 앞
+
+async function build() {
+  const index = await load("index.html");
+  items = [{ url: new URL("index.html", location.href).href, title: "표지: 소개, About, Skills, Awards, 연락처", cover: true, checked: true }];
+  for (const a of index.querySelectorAll("#projects .plist a")) {
+    const url = new URL(a.getAttribute("href"), location.href).href;
+    items.push({ url, title: a.querySelector("b").textContent, note: a.querySelector("small")?.textContent || "" });
+    // 인턴 페이지처럼 하위 서비스 카드가 있으면 하위 항목으로 붙인다
+    for (const c of (await load(url)).querySelectorAll("a.card")) {
+      items.push({ url: new URL(c.getAttribute("href"), url).href, title: c.querySelector("b, h3")?.textContent || c.textContent.trim().split("\n")[0], sub: true });
+    }
+  }
+  document.getElementById("list").innerHTML = items.map((it, i) => `
+    <label class="${it.sub ? "sub" : ""}"><input type="checkbox" data-i="${i}" ${it.checked ? "checked" : ""}><span class="no"></span>
+      <span><b>${it.title}</b> ${it.note ? `<small>${it.note}</small>` : ""}</span></label>`).join("");
+  document.getElementById("list").onchange = e => {
+    const i = +e.target.dataset.i;
+    picked = e.target.checked ? [...picked, i] : picked.filter(x => x !== i);
+    number();
+    render();
+  };
+  number();
+}
+
+function number() {
+  document.querySelectorAll("#list input").forEach(b => {
+    const n = picked.indexOf(+b.dataset.i);
+    b.nextElementSibling.textContent = n < 0 ? "" : n + 1;
+  });
+}
+
+let ver = 0;  // 체크를 빠르게 바꿀 때 늦게 끝난 이전 렌더가 덮어쓰지 않게
+
+async function render() {
+  const v = ++ver;
+  const out = document.createElement("div");
+  for (const i of picked) {
+    const it = items[i];
+    const doc = await load(it.url);
+    const page = document.createElement("div");
+    if (it.cover) {
+      page.className = "cover";
+      doc.querySelector("#projects")?.remove();
+      page.append(doc.querySelector("header.hero"), doc.querySelector("main"), doc.querySelector("footer"));
+    } else {
+      page.append(doc.querySelector("header.hero"), doc.querySelector("main"));
+    }
+    out.append(absolutize(page, it.url));
+  }
+  if (v !== ver) return;
+  document.getElementById("out").replaceChildren(...out.children);
+  await Promise.all([...document.querySelectorAll("#out img")].map(img => img.complete ? 0 : new Promise(r => { img.onload = img.onerror = r; })));
+}
+
+build().then(() => {
+  render();
+  const go = document.getElementById("go");
+  go.onclick = async () => {
+    go.disabled = true;
+    await render();
+    go.disabled = false;
+    print();
+  };
+});
+</script>
+</body>
+</html>

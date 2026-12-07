@@ -232,4 +232,10 @@ figure img, .phones img { cursor: zoom-in; }
   figure img { max-height: 95mm; width: auto; max-width: 100%; object-fit: contain; }
   h2, h3, figure, .steps li, .list li { break-inside: avoid; }
   h2 { break-after: avoid; }
+  .cover footer { display: block !important; padding: 28px 0 16px; }
+  .cover .hero-body { padding: 36px 0 44px; }
+  .cover main { padding-block: 28px 8px; }
+  .cover { zoom: .8; }
+  .cover section { margin-bottom: 28px; }
+  .cover .contact { margin-bottom: 16px; }
 }
