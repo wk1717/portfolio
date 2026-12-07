@@ -222,3 +222,14 @@ figure img, .phones img { cursor: zoom-in; }
 .steps .file-link a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .steps .file-link a:hover { color: var(--mango); }
 .chat > * { pointer-events: auto; } /* 모바일에서 가로로 늘어난 빈 영역이 아래 콘텐츠 탭을 막지 않게 */
+
+/* print (PDF) */
+@media print {
+  @page { size: A4; margin: 10mm 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .nav, .pager, .back, .chat, .lightbox, footer { display: none !important; }
+  .figs { grid-template-columns: 1fr 1fr; gap: 16px; }
+  figure img { max-height: 95mm; width: auto; max-width: 100%; object-fit: contain; }
+  h2, h3, figure, .steps li, .list li { break-inside: avoid; }
+  h2 { break-after: avoid; }
+}
