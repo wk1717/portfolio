@@ -223,6 +223,11 @@ figure img, .phones img { cursor: zoom-in; }
 .steps .file-link a:hover { color: var(--mango); }
 .chat > * { pointer-events: auto; } /* 모바일에서 가로로 늘어난 빈 영역이 아래 콘텐츠 탭을 막지 않게 */
 
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 32px; align-items: start; }
+.portrait { width: 150px; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+@media (max-width: 640px) { .about { grid-template-columns: 1fr; gap: 16px; } .portrait { width: 120px; grid-row: 1; } }
+
 /* embed */
 .embed iframe { display: block; width: 100%; height: 820px; border: 1px solid var(--line); border-radius: 8px; }
 .embed img { display: none; }
@@ -243,5 +248,6 @@ figure img, .phones img { cursor: zoom-in; }
   .cover main { padding-block: 28px 8px; }
   .cover { zoom: .8; }
   .cover section { margin-bottom: 28px; }
-  .cover .contact { margin-bottom: 16px; }
+  .cover .contact { margin-bottom: 0; }
+  .cover .copy { display: none; }
 }
