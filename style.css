@@ -246,8 +246,11 @@ figure img, .phones img { cursor: zoom-in; }
   .cover footer { display: block !important; padding: 28px 0 16px; }
   .cover .hero-body { padding: 36px 0 44px; }
   .cover main { padding-block: 28px 8px; }
-  .cover { zoom: .8; }
+  .cover { zoom: .74; }
   .cover section { margin-bottom: 28px; }
   .cover .contact { margin-bottom: 0; }
   .cover .copy { display: none; }
+  main { padding-bottom: 0; }
+  main > section:last-child { margin-bottom: 0; }
+  .cards { grid-template-columns: repeat(3, 1fr); }
 }
